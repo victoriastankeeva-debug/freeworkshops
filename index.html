@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreeWorkshops — we fill your seminar with your target audience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1B2C;--ink2:#1B2E45;--paper:#F5F3EE;--lime:#C6F135;
+    --sky:#5AA9E6;--coral:#FF6B4A;--line:#C9C4B8;--mut:#6B7688;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);border:none;padding:14px 26px;font-weight:700;font-family:'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;font-size:1rem;border-radius:100px;transition:transform .14s ease,background .14s ease}
+  .btn:hover{transform:translateY(-2px);background:#d4ff4d}
+  .btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+  .btn.dark{background:var(--ink);color:var(--paper)}
+  .btn.dark:hover{background:var(--ink2)}
+  .btn.ghost{background:transparent;color:var(--paper);border:1.5px solid rgba(245,243,238,.4)}
+  .btn.ghost:hover{background:rgba(245,243,238,.08)}
+
+  nav{position:sticky;top:0;background:rgba(14,27,44,.96);backdrop-filter:blur(8px);z-index:60;color:var(--paper)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--paper)}
+  .logo b{color:var(--lime)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:500;font-size:.94rem;color:var(--paper);opacity:.85}
+  .nav-links a:hover{opacity:1}
+  .nav-links .btn{padding:10px 20px;font-size:.9rem}
+  @media(max-width:820px){.nav-links a:not(.btn){display:none}}
+
+  header{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .hero{padding:80px 0 56px;position:relative;z-index:2}
+  .kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(198,241,53,.4);color:var(--lime);padding:6px 14px;border-radius:100px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px}
+  .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:pulse 2s ease infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .hero h1{font-size:clamp(2.2rem,5.6vw,4rem);max-width:880px;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .hero .lead{font-size:1.16rem;max-width:600px;margin:24px 0 32px;color:#C7D0DC}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta-note{font-size:.86rem;color:#AEB8C6;margin-top:18px;max-width:560px}
+  .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(90,169,230,.28),transparent 65%);top:-200px;right:-180px;z-index:1}
+
+  .loop{position:relative;z-index:2;padding:14px 0 60px}
+  .loop-card{background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 26px}
+  .loop-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+  .loop-head .t{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;color:var(--paper)}
+  .loop-head .tag{font-family:var(--mono);font-size:.68rem;color:#AEB8C6;letter-spacing:.05em;text-transform:uppercase;border:1px dashed rgba(255,255,255,.3);padding:4px 10px;border-radius:100px}
+  .loop-note{font-size:.8rem;color:#8592A3;margin-bottom:20px}
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
+  @media(max-width:720px){.chain{grid-template-columns:1fr 1fr}}
+  .node{background:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 14px;text-align:center;position:relative}
+  .node .n{font-family:var(--mono);font-size:.64rem;color:var(--sky);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+  .node .big{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--paper)}
+  .node .sm{font-size:.74rem;color:#AEB8C6;margin-top:2px}
+  .node.pay{border-color:var(--lime);background:rgba(198,241,53,.08)}
+  .node.pay .big{color:var(--lime)}
+  .node .badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:.56rem;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:100px;white-space:nowrap}
+  .node .badge.proof{background:transparent;border:1px dashed rgba(255,255,255,.35);color:#AEB8C6}
+  .loop-foot{margin-top:20px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:#C7D0DC}
+  .loop-foot .back{font-family:var(--mono);font-size:.68rem;color:var(--lime);border:1px dashed rgba(198,241,53,.5);border-radius:100px;padding:4px 12px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+  h2{font-size:clamp(1.6rem,3.8vw,2.4rem);font-weight:700;margin-bottom:16px;max-width:760px}
+  .sub{max-width:660px;margin-bottom:42px;font-size:1.05rem;color:#40495A}
+
+  .shift{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:760px){.shift{grid-template-columns:1fr}}
+  .shift-card{padding:30px;border-radius:16px;border:1px solid var(--line)}
+  .shift-card.old{background:#EDEAE2}
+  .shift-card.new{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .shift-card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:inline-block;padding:4px 10px;border-radius:6px}
+  .old .tag{background:#DAD6CB;color:var(--mut)}
+  .new .tag{background:var(--lime);color:var(--ink)}
+  .shift-card h3{font-size:1.2rem;margin-bottom:12px}
+  .shift-card.new h3{color:var(--paper)}
+  .shift-card p{font-size:.96rem}
+  .old p{color:#5A6070}
+  .new p{color:#C7D0DC}
+
+  .agency{background:#fff;border:1px solid var(--line);border-radius:20px;padding:38px;display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center}
+  @media(max-width:640px){.agency{grid-template-columns:1fr;gap:22px;padding:28px}}
+  .avatar{width:150px;height:150px;border-radius:18px;background:linear-gradient(150deg,var(--ink2),var(--ink));display:flex;align-items:center;justify-content:center;color:var(--lime);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;border:1px solid var(--line);text-align:center;padding:10px}
+  .agency .ph{color:var(--coral);font-family:var(--mono);font-size:.72rem}
+  .agency blockquote{font-family:'Space Grotesk',sans-serif;font-size:1.28rem;line-height:1.3;font-weight:500;margin-bottom:16px;letter-spacing:-.01em}
+  .agency p{font-size:.96rem;color:#40495A;margin-bottom:8px}
+  .agency .sig{font-family:var(--mono);font-size:.78rem;color:var(--mut);margin-top:14px}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.flow{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.flow{grid-template-columns:1fr}}
+  .fstep{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px}
+  .fstep .num{font-family:var(--mono);font-size:.8rem;color:var(--coral);margin-bottom:14px}
+  .fstep h3{font-size:1.05rem;margin-bottom:8px}
+  .fstep p{font-size:.9rem;color:#4A5262}
+  .fstep.hl{background:var(--lime);border-color:var(--lime)}
+  .fstep.hl .num{color:var(--ink2)}
+  .fstep.hl p{color:var(--ink2)}
+
+  .chan-head{max-width:760px}
+  .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+  @media(max-width:860px){.channels{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.channels{grid-template-columns:1fr}}
+  .chan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 20px}
+  .chan .ic{font-size:1.5rem;margin-bottom:12px}
+  .chan h3{font-size:1rem;margin-bottom:6px}
+  .chan p{font-size:.85rem;color:#4A5262}
+  .chan-foot{margin-top:26px;font-size:.9rem;color:var(--mut);max-width:660px}
+
+  .econ{background:var(--ink);color:var(--paper);border-radius:20px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  @media(max-width:820px){.econ{grid-template-columns:1fr;padding:32px}}
+  .econ .eyebrow{color:var(--lime)}
+  .econ h2{color:var(--paper)}
+  .econ p{color:#C7D0DC;font-size:1rem}
+  .fees{margin-top:24px}
+  .fee{background:var(--ink2);border:1px solid rgba(198,241,53,.35);border-radius:14px;padding:22px}
+  .fee .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .fee .name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.08rem;color:var(--paper)}
+  .fee .price{font-family:var(--mono);font-weight:500;color:var(--lime);white-space:nowrap;font-size:1.02rem}
+  .fee .desc{font-size:.87rem;color:#AEB8C6;margin-top:8px}
+  .novol{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:.89rem;color:#C7D0DC}
+  .novol .b{font-family:var(--mono);font-size:.64rem;color:var(--lime);border:1px dashed rgba(198,241,53,.5);border-radius:100px;padding:4px 10px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .deposit{margin-top:14px;font-size:.8rem;color:#8592A3}
+  .qdef{background:var(--ink2);border-radius:14px;padding:26px;border:1px solid rgba(255,255,255,.1)}
+  .qdef h4{font-size:.95rem;color:var(--paper);margin-bottom:14px}
+  .qdef ul{list-style:none}
+  .qdef li{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.14);font-size:.9rem;color:#C7D0DC;display:flex;gap:10px}
+  .qdef li:last-child{border-bottom:none}
+  .qdef li .ck{color:var(--lime);font-weight:700}
+  .qdef .foot{margin-top:14px;font-size:.84rem;color:var(--lime);font-weight:600}
+
+  .fp{background:var(--lime)}
+  .fp .eyebrow{color:var(--ink2)}
+  .fp h2{color:var(--ink)}
+  .fp .lead2{max-width:640px;font-size:1.06rem;color:var(--ink2);margin-bottom:30px}
+  .fp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.fp-grid{grid-template-columns:1fr}}
+  .fp-card{background:var(--ink);color:var(--paper);border-radius:14px;padding:24px}
+  .fp-card h3{color:var(--lime);font-size:1rem;margin-bottom:8px}
+  .fp-card p{font-size:.9rem;color:#C7D0DC}
+
+  .beachhead{background:var(--ink);color:var(--paper);border-radius:18px;padding:34px;margin-bottom:22px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+  @media(max-width:640px){.beachhead{grid-template-columns:1fr}}
+  .beachhead .ic{font-size:2.6rem}
+  .beachhead .tag{font-family:var(--mono);font-size:.7rem;color:var(--lime);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;display:block}
+  .beachhead h3{font-size:1.4rem;color:var(--paper);margin-bottom:8px}
+  .beachhead p{font-size:.98rem;color:#C7D0DC}
+  .verts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.verts{grid-template-columns:1fr 1fr}}
+  @media(max-width:440px){.verts{grid-template-columns:1fr}}
+  .vcard{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+  .vcard h3{font-size:.98rem;margin-bottom:4px}
+  .vcard p{font-size:.82rem;color:#4A5262}
+  .vcard .soon{font-family:var(--mono);font-size:.64rem;color:var(--coral);text-transform:uppercase;letter-spacing:.05em;margin-top:10px;display:inline-block}
+
+  .screen{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+  @media(max-width:760px){.screen{grid-template-columns:1fr}}
+  .screen ul{list-style:none;margin-top:8px}
+  .screen li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem;display:flex;gap:10px}
+  .screen li:last-child{border-bottom:none}
+  .screen li .ck{color:#2E7D5B;font-weight:700}
+
+  .markets{display:flex;gap:14px;flex-wrap:wrap}
+  .mk{border:1px solid var(--line);border-radius:100px;padding:10px 20px;background:#fff;font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:8px}
+  .mk .st{font-family:var(--mono);font-size:.68rem;color:var(--coral);text-transform:uppercase;letter-spacing:.05em}
+  .mk .st.live{color:#2E7D5B}
+
+  .cta-final{background:var(--ink);color:var(--paper)}
+  .cta-final .eyebrow{color:var(--lime)}
+  .cta-final h2{color:var(--paper)}
+  .form-wrap{max-width:620px;margin-top:8px}
+  form{background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:32px}
+  form h3{font-size:1.2rem;color:var(--paper);margin-bottom:4px}
+  form .tag{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--lime);margin-bottom:20px;display:block}
+  label{display:block;font-weight:600;font-size:.82rem;margin:14px 0 6px;color:#C7D0DC}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.2);border-radius:10px;font-family:'Inter',sans-serif;font-size:.94rem;background:rgba(255,255,255,.05);color:var(--paper)}
+  input::placeholder,textarea::placeholder{color:#7A8494}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+  select option{color:#000}
+  form .btn{margin-top:22px;width:100%;justify-content:center}
+  .ok{display:none;margin-top:16px;padding:13px;border:1px solid var(--lime);border-radius:10px;color:var(--lime);font-weight:600;font-size:.9rem}
+
+  footer{background:var(--ink);color:#8592A3;padding:30px 0}
+  .foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo">free<b>workshops</b></div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#who">Who we are</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#start" class="btn">Apply</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <span class="kicker"><span class="dot"></span> A Sydney marketing agency &middot; now taking founding partners</span>
+    <h1>You host the seminar. We <em>fill the room</em> with your target audience.</h1>
+    <p class="lead">A free info night is one of the best ways to win high-value local clients &mdash; if the right people actually turn up. That's the part we handle: getting your target audience through the door, so you can do what you're good at and close them.</p>
+    <div class="cta-row">
+      <a class="btn" href="#start">Become a founding partner &rarr;</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+    <p class="cta-note">Starting with home &amp; renovation businesses serving the Vietnamese &amp; Filipino communities across Sydney. First few partners get founding rates &mdash; and help shape how this works.</p>
+  </div>
+
+  <div class="wrap loop">
+    <div class="loop-card">
+      <div class="loop-head">
+        <span class="t">What a campaign looks like &mdash; and what you'd pay for</span>
+        <span class="tag">Illustrative example</span>
+      </div>
+      <p class="loop-note">Sample numbers to show the model, not a past result &mdash; your first campaign sets the real ones.</p>
+      <div class="chain">
+        <div class="node"><div class="n">Reached</div><div class="big">&#8776;4k</div><div class="sm">across channels</div></div>
+        <div class="node"><div class="n">Showed up</div><div class="big">~30</div><div class="sm">QR check-ins</div></div>
+        <div class="node pay"><div class="badge">You pay here</div><div class="n">Qualified</div><div class="big">~24</div><div class="sm">match your target</div></div>
+        <div class="node"><div class="badge proof">Proof, not billed</div><div class="n">Convert</div><div class="big">?</div><div class="sm">tracked &amp; reported</div></div>
+      </div>
+      <div class="loop-foot">
+        <span class="back">&#8635; Tracked back</span>
+        <span>You pay only for qualified people in the room. We keep tracking who converts and report it &mdash; so we both see what it was worth.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">The honest version</p>
+    <h2>Getting attention is easy. Getting the right people into the room is the hard part.</h2>
+    <p class="sub">If you've run a seminar before, you know the problem isn't the talk &mdash; it's half-empty seats, or a room full of people who were never going to buy. Filling it with your actual target audience is the whole job we do.</p>
+    <div class="shift">
+      <div class="shift-card old">
+        <span class="tag">Doing it yourself</span>
+        <h3>Boost a post &amp; hope</h3>
+        <p>You wrestle with an ad account, guess at targeting, chase RSVPs by text, and still don't know on the night who'll show. It eats your time and rarely fills the room with people who actually buy.</p>
+      </div>
+      <div class="shift-card new">
+        <span class="tag">Working with us</span>
+        <h3>A room of your people</h3>
+        <p>We run the whole acquisition side and bring your target audience through the door &mdash; verified at check-in. No ad account, no chasing, no guessing. You show up and present.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <p class="eyebrow">Who we are</p>
+    <h2>Not a faceless platform &mdash; a real marketing agency behind it.</h2>
+    <p class="sub">FreeWorkshops is new. The team running it isn't. It's built and run by [Agency Name], a Sydney marketing agency that does paid acquisition for a living.</p>
+    <div class="agency">
+      <div class="avatar">[your logo]</div>
+      <div>
+        <blockquote>&ldquo;We've spent years running paid campaigns on Meta and TikTok for multicultural audiences. FreeWorkshops points that machine at one job: filling your seminar with the right people.&rdquo;</blockquote>
+        <p class="ph">&darr; Replace this block with your real agency story &mdash; your name, the team, the results you can point to. Real case numbers here would do a lot of the selling.</p>
+        <p>We started with the Vietnamese and Filipino communities across Sydney because we know how they decide &mdash; friends, family, word-of-mouth, in their own language. The seminar model is new for us, and we say so plainly. What isn't new is our team's ability to get the right people to show up &mdash; and we only get paid when they do.</p>
+        <p class="sig">&mdash; The team at [Agency Name] &middot; freeworkshops.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The process</p>
+    <h2>Four steps. You host &mdash; we handle the room.</h2>
+    <p class="sub">You never touch an ad account or manage promotion. You apply, we fill the room, you present, we show you what it did.</p>
+    <div class="flow">
+      <div class="fstep"><div class="num">01</div><h3>Apply &amp; talk</h3><p>Send a short application. If your offer and audience are a fit, we plan your event together. We don't take everyone on.</p></div>
+      <div class="fstep"><div class="num">02</div><h3>We build the campaign</h3><p>We design and fund the whole acquisition push around your event and your ideal attendee &mdash; across every channel that works.</p></div>
+      <div class="fstep"><div class="num">03</div><h3>We fill your room</h3><p>Your target audience registers and shows up. QR check-in verifies every person, so you only pay for real attendance.</p></div>
+      <div class="fstep hl"><div class="num">04</div><h3>Report &amp; proof</h3><p>You get who we brought &mdash; and over time, who converted. Proof of what it was worth, kept separate from your invoice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="chan-head">
+      <p class="eyebrow">How we do it</p>
+      <h2>The channels that get your people in the room</h2>
+      <p class="sub">Nothing mysterious &mdash; just done properly, by a team that does this for a living. The mix is tuned to your audience and community.</p>
+    </div>
+    <div class="channels">
+      <div class="chan"><div class="ic">&#128241;</div><h3>Paid social</h3><p>Precision Meta &amp; TikTok campaigns targeted to your community &mdash; our core skill, not a boosted post.</p></div>
+      <div class="chan"><div class="ic">&#128226;</div><h3>Local &amp; community media</h3><p>Getting your event in front of the right people where they already pay attention.</p></div>
+      <div class="chan"><div class="ic">&#129309;</div><h3>Word-of-mouth</h3><p>Trusted local voices who bring people like themselves &mdash; how these decisions really get made.</p></div>
+      <div class="chan"><div class="ic">&#127760;</div><h3>In-language outreach</h3><p>Reaching people in Vietnamese or Filipino, where they actually gather &mdash; online and off.</p></div>
+    </div>
+    <p class="chan-foot">Everything we run follows local advertising and disclosure rules. You get one team to deal with and a full room &mdash; no ad accounts to manage, nothing to run on your side.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="econ">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2>You pay for the right people in the room. Nothing else.</h2>
+        <p>One price per qualified attendee &mdash; media and promotion already included. No ad spend to manage, no agency fees, no retainer.</p>
+        <div class="fees">
+          <div class="fee">
+            <div class="top"><span class="name">Per qualified attendee</span><span class="price">from A$120</span></div>
+            <div class="desc">Everything included: paid social, outreach, promotion &mdash; all funded and run by us. Billed after the event, only for people who matched your target and actually showed up. Set with you, per market.</div>
+          </div>
+        </div>
+        <div class="novol">
+          <span class="b">No volume lock-in</span>
+          <span>We won't promise a headcount we can't control. Fewer attendees just means a smaller invoice &mdash; never a broken promise.</span>
+        </div>
+        <p class="deposit">A small campaign deposit funds the ad spend upfront and is credited in full against your attendees.</p>
+      </div>
+      <div class="qdef">
+        <h4>What counts as a qualified attendee</h4>
+        <ul>
+          <li><span class="ck">&#10003;</span> Registered through the campaign</li>
+          <li><span class="ck">&#10003;</span> Matches the target-audience profile we agree on</li>
+          <li><span class="ck">&#10003;</span> Actually showed up &mdash; verified by QR check-in</li>
+        </ul>
+        <div class="foot">Checked at the door, not months later. No conversion tracking, no disputes, no waiting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fp">
+  <div class="wrap">
+    <p class="eyebrow">Founding partners</p>
+    <h2>We're looking for the first few businesses to prove this with.</h2>
+    <p class="lead2">We'd rather do a great job for a handful of partners than spread thin. If you come in early, you get better terms and a direct line to our team &mdash; and your results become the proof this is built on.</p>
+    <div class="fp-grid">
+      <div class="fp-card"><h3>Founding rate</h3><p>Lower per-attendee pricing, locked in, as a thank-you for taking the early bet with us.</p></div>
+      <div class="fp-card"><h3>Direct line</h3><p>You work with the team directly, not a queue. Fast answers, campaigns tuned closely to your business.</p></div>
+      <div class="fp-card"><h3>Shape it</h3><p>Your feedback decides what this becomes. Early partners help define how it all works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Who it's for</p>
+    <h2>One market first. Done properly.</h2>
+    <p class="sub">We're going deep on one vertical before widening &mdash; quality over sprawl. Everything else opens by application as the model proves out.</p>
+    <div class="beachhead">
+      <div class="ic">&#127968;</div>
+      <div>
+        <span class="tag">&#9679; Starting here</span>
+        <h3>Home &amp; renovation</h3>
+        <p>Builders, window &amp; door specialists, kitchen and reno businesses running free info nights for diaspora communities. High-value jobs, deeply local, and word-of-mouth in Vietnamese or Filipino is exactly how these decisions get made.</p>
+      </div>
+    </div>
+    <div class="verts">
+      <div class="vcard"><h3>Beauty &amp; skincare</h3><p>Skin-health mornings and clinics that fill their books locally.</p><span class="soon">By application</span></div>
+      <div class="vcard"><h3>Real estate</h3><p>Investment &amp; buyer info sessions with your target buyers.</p><span class="soon">By application</span></div>
+      <div class="vcard"><h3>Mortgage &amp; finance</h3><p>Higher-value, more regulated &mdash; later, once the rails are set.</p><span class="soon">Coming later</span></div>
+      <div class="vcard"><h3>Immigration services</h3><p>Requires licensed delivery &mdash; once the framework is proven.</p><span class="soon">Coming later</span></div>
+      <div class="vcard"><h3>Superannuation</h3><p>Regulated financial education &mdash; later, with the right guardrails.</p><span class="soon">Coming later</span></div>
+      <div class="vcard"><h3>Your industry?</h3><p>High client value, seminar-led sales, a local community. Tell us.</p><span class="soon">Talk to us</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="screen">
+      <div>
+        <p class="eyebrow">Straight talk</p>
+        <h2>We don't work with everyone.</h2>
+        <p class="sub" style="margin-bottom:0">Our reputation rides on your event. A weak offer wastes both our time &mdash; so we screen from your application before saying yes.</p>
+      </div>
+      <div>
+        <ul>
+          <li><span class="ck">&#10003;</span> Your offer is genuinely useful to the community, not a hard sell in disguise</li>
+          <li><span class="ck">&#10003;</span> You can run a real event people are glad they came to</li>
+          <li><span class="ck">&#10003;</span> One client is worth enough that a full room clearly pays for itself</li>
+          <li><span class="ck">&#10003;</span> You'll work the room and follow up &mdash; converting is on you</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Where we operate</p>
+    <h2>Starting local, built to travel</h2>
+    <p class="sub">One market at a time, so quality stays high. Other areas open as we grow.</p>
+    <div class="markets">
+      <span class="mk">&#127462;&#127482; Sydney <span class="st live">&#9679; Starting here</span></span>
+      <span class="mk">&#127462;&#127482; Melbourne <span class="st">Next</span></span>
+      <span class="mk">&#127462;&#127482; Brisbane <span class="st">Later</span></span>
+      <span class="mk">&#127477;&#127469; Metro Manila <span class="st">Later</span></span>
+      <span class="mk">&#127483;&#127475; H&agrave; N&#7897;i &middot; HCMC <span class="st">Later</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="cta-final">
+  <div class="wrap">
+    <p class="eyebrow">Get started</p>
+    <h2>Apply to be a founding partner</h2>
+    <p class="sub" style="color:#AEB8C6">Tell us about your business and your event. We read every application ourselves and reply within 2 business days &mdash; and we'll be honest if it's not a fit.</p>
+    <div class="form-wrap">
+      <form id="bizForm" novalidate>
+        <h3>Your application</h3>
+        <span class="tag">No call required &middot; no obligation</span>
+        <label for="b-company">Company name</label>
+        <input id="b-company" required placeholder="e.g. Sydney Home Renovations">
+        <label for="b-vertical">Industry</label>
+        <select id="b-vertical" required>
+          <option value="">Select&hellip;</option>
+          <option>Home &amp; renovation (builders, windows, doors, kitchens)</option>
+          <option>Beauty &amp; skincare</option>
+          <option>Real estate</option>
+          <option>Other</option>
+        </select>
+        <label for="b-market">Who is your target audience &amp; where?</label>
+        <input id="b-market" required placeholder="e.g. Vietnamese homeowners, Sydney">
+        <label for="b-value">What is one new client worth to you?</label>
+        <input id="b-value" required placeholder="e.g. A$15,000 per renovation">
+        <label for="b-events">Do you already run free seminars?</label>
+        <select id="b-events" required>
+          <option value="">Select&hellip;</option>
+          <option>Yes, regularly</option>
+          <option>Once or twice</option>
+          <option>Not yet &mdash; want to start</option>
+        </select>
+        <label for="b-email">Work email</label>
+        <input id="b-email" type="email" required placeholder="you@company.com">
+        <button class="btn" type="submit">Send our application</button>
+        <div class="ok">&#10003; Got it. We read every application ourselves and will reply within 2 business days &mdash; and if it's a fit, we'll plan your first room together.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>&copy; 2026 freeworkshops.com &mdash; filling seminars with the right people, in Sydney</div>
+    <div class="mono">Run by a marketing team, not a machine</div>
+  </div>
+</footer>
+
+<script>
+var f=document.getElementById('bizForm');
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return;}
+  f.querySelector('.ok').style.display='block';
+  var b=f.querySelector('button');
+  b.disabled=true;b.textContent='Sent \u2713';
+});
+</script>
+</body>
+</html>
